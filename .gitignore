@@ -20,3 +20,5 @@ package-lock.json
 
 # Misc ㅠㅠ
 #assets/js/dist
+.gbrain-source
+.obsidian/
