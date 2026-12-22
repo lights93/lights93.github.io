@@ -1,5 +1,5 @@
 ---
-title: "Supabase는 DB인가, 백엔드인가 — Postgres·MySQL·MongoDB와 함께 따져보기"
+title: "Supabase를 고르기 전에, DB부터 골라야 하는 이유"
 date: 2026-12-16
 excerpt: "Supabase가 무엇을 해결해주는지, 그리고 DB 선택과 클라우드 선택을 어떻게 나눠서 봐야 하는지 정리한다"
 categories:
@@ -61,9 +61,9 @@ Supabase를 고르기 전에, 애초에 어떤 DB가 맞는지부터 봐야 한�
 |---|---|---|---|
 | Supabase | Postgres | Auth, Storage, Realtime, 자동 API까지 통합 | 백엔드 기능을 많이 쓸수록 Supabase 종속이 커짐 |
 | AWS RDS / Aurora | Postgres, MySQL 등 | 세밀한 제어, AWS 생태계 연동 | 인증이나 API는 직접 구현해야 함 |
-| Neon | Postgres | 서버리스, 브랜칭, 유휴 시 scale-to-zero | 인증과 스토리지는 제공하지 않음 |
-| PlanetScale | MySQL(Vitess) | 대규모 MySQL 샤딩에 강함 | 무료 티어가 축소되어 최신 요금 확인 필요 |
-| Firebase | Firestore(NoSQL) | 모바일·실시간 앱에 강함 | 관계형 쿼리에 제약이 많고 벤더 종속이 강함 |
+| Neon | Postgres | 서버리스, 브랜칭, 유휴 시 scale-to-zero, 인증(Neon Auth)과 파일 스토리지도 제공 | 백엔드 기능은 최근에 붙은 것이라 범위를 공식 문서로 확인해야 함 |
+| PlanetScale | MySQL(Vitess), Postgres | 대규모 MySQL 샤딩에 강하고 Postgres도 지원 | 무료 플랜이 없음(가장 싼 단일 노드 Postgres가 월 $5부터) |
+| Firebase | Firestore(NoSQL), SQL Connect(Postgres) | 모바일·실시간 앱에 강함 | Firestore는 관계형 쿼리에 제약이 많음. Postgres는 SQL Connect(Cloud SQL)로 따로 붙여야 하고 벤더 종속이 강함 |
 | MongoDB Atlas | MongoDB | 관리형 MongoDB | DB 기능에 집중되어 있고 백엔드 기능은 없음 |
 
 Supabase와 RDS를 비교하면 핵심 차이는 **무엇을 직접 만들어야 하느냐**다. Supabase는 인증과 API를 기본으로 주고, RDS는 DB만 주고 나머지는 직접 짓게 한다. 반대로 말하면 RDS는 설정과 운영에 대한 통제권이 더 많다.
@@ -76,7 +76,7 @@ Supabase와 RDS를 비교하면 핵심 차이는 **무엇을 직접 만들어야
 | 인증, 스토리지, 실시간을 한 번에 제공 | RLS 설정이 틀리면 데이터가 노출될 수 있음 |
 | 오픈소스이고 셀프호스팅도 가능 | 트래픽이 커지면 비용 예측이 어려워질 수 있음 |
 | 자동 API로 초기 개발 속도가 빠름 | 커넥션 풀링과 쿼리 튜닝은 여전히 직접 해야 함 |
-| 무료 티어로 부담 없이 시작 가능 | 무료 프로젝트는 일정 기간 비활성이면 일시정지될 수 있음 |
+| 무료 플랜으로 시작 가능(활성 프로젝트 2개, DB 500MB, 월 활성 사용자 5만 명) | 무료 프로젝트는 1주일 동안 활동이 없으면 일시정지됨 |
 
 Firebase와 비교하면 방향이 조금 다르다. 관계형 데이터와 SQL이 필요하면 Supabase가 맞고, 모바일 SDK 중심의 실시간 앱이라면 Firebase가 더 편할 수 있다.
 
@@ -92,11 +92,12 @@ Supabase를 고민할 때 가장 많이 하는 실수는 "Supabase냐 MongoDB냐
 
 결국 Supabase를 고르는 이유는 "가장 좋은 DB라서"가 아니라, **필요한 기능을 가장 적은 비용으로 얻을 수 있어서**여야 한다. 그 기준이 서면 나머지 선택은 자연스럽게 따라온다.
 
-> 요금제, 무료 티어 한도, 리전 정책은 자주 바뀌므로 글을 게시하기 전에 공식 문서에서 최신 값을 확인해야 한다.
+> 요금과 무료 한도는 2026년 12월 공식 문서 기준이다. 자주 바뀌니 쓰기 전에 최신 값을 한 번 더 확인하자.
 
 ## 참고
 
 - [Supabase 공식 문서](https://supabase.com/docs) — 기능별 구성과 가이드
+- [Supabase 요금](https://supabase.com/pricing) — 무료 플랜 한도와 일시정지 조건
 - [PostgreSQL 공식 문서](https://www.postgresql.org/docs/) — Postgres 기능과 JSONB 등 세부 동작
 - [Row Level Security — Supabase 문서](https://supabase.com/docs/guides/database/postgres/row-level-security) — RLS 설정과 주의점
 - [MongoDB 공식 문서](https://www.mongodb.com/docs/) — 문서 모델과 샤딩 구조
