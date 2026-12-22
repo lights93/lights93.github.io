@@ -4,6 +4,9 @@ source "https://rubygems.org"
 
 gemspec
 
+# Ruby 3.4+ no longer bundles bigdecimal; Jekyll's dependencies need it explicitly.
+gem "bigdecimal"
+
 group :test do
   gem "html-proofer", "~> 4.4"
 end
