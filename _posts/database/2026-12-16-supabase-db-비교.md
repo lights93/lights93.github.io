@@ -1,7 +1,7 @@
 ---
-title: "Supabase를 고르기 전에, DB부터 골라야 하는 이유"
+title: "Supabase 정리: 무엇을 대신해 주고, 무엇에 묶이게 하나"
 date: 2026-12-16
-excerpt: "Supabase가 무엇을 해결해주는지, 그리고 DB 선택과 클라우드 선택을 어떻게 나눠서 봐야 하는지 정리한다"
+excerpt: "Supabase가 대신해 주는 것과 묶이게 되는 것을 Postgres·MySQL·MongoDB, 다른 호스팅 서비스와 비교하며 정리한다"
 categories:
   - Database
 tags:
