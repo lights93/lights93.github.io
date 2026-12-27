@@ -9,13 +9,13 @@
 | 항목 | 위치 | 상태 |
 |---|---|---|
 | exp-debug 시리즈 1~3편 | `master` `_posts/exp-debug/` | 발행됨 |
-| Supabase 비교 글 | `master` `_posts/database/2026-12-16-supabase-db-비교.md` (커밋 `177fd29`) | 발행됨(master에 있음). 블로그 노출은 빌드 수정 뒤에 확인 필요 |
+| Supabase 비교 글 | `master` `_posts/database/2026-12-16-supabase-db-비교.md` (커밋 `177fd29`) | 발행됨. 2026-12-27에 블로그 홈 목록에 보이는 것 확인 |
 | 빌드 실패 수정 | `master` 커밋 `533b879` (`Gemfile`에 `bigdecimal` 추가) | 반영됨. 최근 Pages 빌드 `success` 확인 |
 | AI SDLC 글 | 브랜치 `claude/ai-sdlc-draft-1797899706`, `_posts/ai/2026-12-22-ai-sdlc-생산성-사례.md` | 발행 준비 상태. master에는 없음 |
-| 원문 대조 결과 | 같은 브랜치 커밋 `d9c1535`, `6e4370a` | Airbnb, Google 2편, Uber, METR 대조 완료. Morgan Stanley, GitHub, DORA 미대조 |
+| 원문 대조 결과 | 같은 브랜치 커밋 `d9c1535`, `6e4370a`, `abdc121` | Airbnb, Google 2편, Uber, METR, GitHub, DORA 2025는 원문 대조 완료. Morgan Stanley는 회사 원문을 찾지 못해 WSJ 기사 전재본과 대조 |
 | 화면용 페이지 | https://claude.ai/artifact/9uS4cPZ28nfW8zFAQ6cbxf | 수정 전 내용. 다시 맞추지 않음 |
 
-Supabase 글은 `master`에 있지만, 이전에 Pages 빌드가 실패해서 블로그에 안 보였습니다. 원인은 `Gemfile`에 `bigdecimal`이 없던 것이었고, `533b879`에서 고쳤습니다.
+Supabase 글은 `master`에 있지만, 이전에 Pages 빌드가 실패해서 블로그에 안 보였습니다. 원인은 `Gemfile`에 `bigdecimal`이 없던 것이었고, `533b879`에서 고쳤습니다. 지금은 블로그 홈 목록에 보입니다.
 
 ## 2. 발행 절차
 
@@ -76,11 +76,9 @@ tags:
 
 우선순위 순입니다.
 
-1. **AI SDLC 글 원문 대조 마무리:** Morgan Stanley 28만 시간(보도 기반), GitHub 55.8%(원문 대조 전), DORA 2025(요약 보도 기반)를 대조합니다.
-2. **master 병합 여부 결정:** 병합 전에 사용자 확인을 받습니다. 병합하면 AI SDLC 글과 이 인수인계 문서가 함께 master로 올라갑니다.
-3. **화면용 페이지 갱신:** 위 claude.ai 페이지는 수정 전 내용입니다. 필요하면 최신 `_posts` 내용으로 다시 만듭니다.
-4. **Supabase 글 노출 확인:** 블로그 주소에서 실제로 열리는지 사용자가 확인합니다. 제 환경에서는 사이트를 열 수 없습니다.
-5. **원문 접근 환경:** 필요할 때만 사용합니다.
+1. **master 병합 여부 결정:** 병합 전에 사용자 확인을 받습니다. 병합하면 AI SDLC 글과 이 인수인계 문서가 함께 master로 올라갑니다.
+2. **화면용 페이지 갱신:** 위 claude.ai 페이지는 수정 전 내용입니다. 필요하면 최신 `_posts` 내용으로 다시 만듭니다.
+3. **원문 접근 환경:** 필요할 때만 사용합니다.
 
 ## 6. 주의사항
 
@@ -102,3 +100,4 @@ tags:
 | `b5d6535` | AI SDLC 브랜치 | `_posts/ai`로 이동(발행 준비) |
 | `d9c1535` | AI SDLC 브랜치 | 수치 검증 반영 |
 | `6e4370a` | AI SDLC 브랜치 | 원문 대조 결과 반영(세션에서 작성) |
+| `abdc121` | AI SDLC 브랜치 | Morgan Stanley, GitHub, DORA 대조 결과 반영 |
