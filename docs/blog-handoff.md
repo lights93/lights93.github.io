@@ -12,8 +12,8 @@
 | Supabase 비교 글 | `master` `_posts/database/2026-12-16-supabase-db-비교.md` (커밋 `177fd29`) | 발행됨. 2026-12-27에 블로그 홈 목록에 보이는 것 확인 |
 | 빌드 실패 수정 | `master` 커밋 `533b879` (`Gemfile`에 `bigdecimal` 추가) | 반영됨. 최근 Pages 빌드 `success` 확인 |
 | AI SDLC 글 | 브랜치 `claude/ai-sdlc-draft-1797899706`, `_posts/ai/2026-12-22-ai-sdlc-생산성-사례.md` | 발행 준비 상태. master에는 없음 |
-| 원문 대조 결과 | 같은 브랜치 커밋 `d9c1535`, `6e4370a`, `abdc121` | Airbnb, Google 2편, Uber, METR, GitHub, DORA 2025는 원문 대조 완료. Morgan Stanley는 회사 원문을 찾지 못해 WSJ 기사 전재본과 대조 |
-| 화면용 페이지 | https://claude.ai/artifact/9uS4cPZ28nfW8zFAQ6cbxf | 수정 전 내용. 다시 맞추지 않음 |
+| 원문 대조 결과 | 같은 브랜치 커밋 `d9c1535`, `6e4370a`, `abdc121`, `d9afbc6` | Airbnb, Google 2편, Uber, METR, GitHub, DORA 2025는 원문 대조 완료. Morgan Stanley는 회사 원문을 찾지 못해 WSJ 기사 전재본과 대조. Google 파이프라인의 검사 순서도 논문별로 대조 완료 |
+| 화면용 페이지 | https://claude.ai/artifact/9uS4cPZ28nfW8zFAQ6cbxf | 최신 글 내용으로 갱신함(2026-12-27, `d9afbc6` 기준) |
 
 Supabase 글은 `master`에 있지만, 이전에 Pages 빌드가 실패해서 블로그에 안 보였습니다. 원인은 `Gemfile`에 `bigdecimal`이 없던 것이었고, `533b879`에서 고쳤습니다. 지금은 블로그 홈 목록에 보입니다.
 
@@ -77,8 +77,7 @@ tags:
 우선순위 순입니다.
 
 1. **master 병합 여부 결정:** 병합 전에 사용자 확인을 받습니다. 병합하면 AI SDLC 글과 이 인수인계 문서가 함께 master로 올라갑니다.
-2. **화면용 페이지 갱신:** 위 claude.ai 페이지는 수정 전 내용입니다. 필요하면 최신 `_posts` 내용으로 다시 만듭니다.
-3. **원문 접근 환경:** 필요할 때만 사용합니다.
+2. **원문 접근 환경:** 필요할 때만 사용합니다.
 
 ## 6. 주의사항
 
@@ -101,3 +100,4 @@ tags:
 | `d9c1535` | AI SDLC 브랜치 | 수치 검증 반영 |
 | `6e4370a` | AI SDLC 브랜치 | 원문 대조 결과 반영(세션에서 작성) |
 | `abdc121` | AI SDLC 브랜치 | Morgan Stanley, GitHub, DORA 대조 결과 반영 |
+| `d9afbc6` | AI SDLC 브랜치 | 2차 검토 반영(Google 논문별 방식 구분, 본문 작업 메모 정리) |
