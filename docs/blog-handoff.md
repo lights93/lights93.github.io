@@ -11,7 +11,7 @@
 | exp-debug 시리즈 1~3편 | `master` `_posts/exp-debug/` | 발행됨 |
 | Supabase 비교 글 | `master` `_posts/database/2026-12-16-supabase-db-비교.md` (커밋 `177fd29`) | 발행됨. 2026-12-27에 블로그 홈 목록에 보이는 것 확인 |
 | 빌드 실패 수정 | `master` 커밋 `533b879` (`Gemfile`에 `bigdecimal` 추가) | 반영됨. 최근 Pages 빌드 `success` 확인 |
-| AI SDLC 글 | 브랜치 `claude/ai-sdlc-draft-1797899706`, `_posts/ai/2026-12-22-ai-sdlc-생산성-사례.md` | 발행 준비 상태. master에는 없음 |
+| AI SDLC 글 | `master` `_posts/ai/2026-12-22-ai-sdlc-생산성-사례.md` | 발행됨(2026-12-28 master에 병합) |
 | 원문 대조 결과 | 같은 브랜치 커밋 `d9c1535`, `6e4370a`, `abdc121`, `d9afbc6` | Airbnb, Google 2편, Uber, METR, GitHub, DORA 2025는 원문 대조 완료. Morgan Stanley는 회사 원문을 찾지 못해 WSJ 기사 전재본과 대조. Google 파이프라인의 검사 순서도 논문별로 대조 완료 |
 | 화면용 페이지 | https://claude.ai/artifact/9uS4cPZ28nfW8zFAQ6cbxf | 최신 글 내용으로 갱신함(2026-12-27, `d9afbc6` 기준) |
 
@@ -76,8 +76,7 @@ tags:
 
 우선순위 순입니다.
 
-1. **master 병합 여부 결정:** 병합 전에 사용자 확인을 받습니다. 병합하면 AI SDLC 글과 이 인수인계 문서가 함께 master로 올라갑니다.
-2. **원문 접근 환경:** 필요할 때만 사용합니다.
+1. **원문 접근 환경:** 필요할 때만 사용합니다.
 
 ## 6. 주의사항
 
