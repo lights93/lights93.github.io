@@ -28,8 +28,10 @@ url                      : "https://lights93.github.io" # the base hostname & pr
 github:
   username: lights93 # change to your github username
 
-twitter:
-  username: twitter_username # change to your twitter username
+# No Twitter account. Uncomment and fill in to emit the `twitter:site` tag.
+# (Leaving the username empty would still emit a bare "@".)
+# twitter:
+#   username:
 
 social:
   # Change to your full name.
@@ -42,7 +44,7 @@ social:
     - https://github.com/lights93
     # Uncomment below to add more social links
     # - https://www.facebook.com/username
-    - https://www.linkedin.com/in/username
+    - https://www.linkedin.com/in/minho-yoo-97735414b/
 
 google_site_verification: # fill in to your verification string
 
